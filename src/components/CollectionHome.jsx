@@ -1,0 +1,30 @@
+import React from 'react';
+import { Layers, Wrench, Headphones, Plus, Paintbrush, Sparkles, ChevronRight } from 'lucide-react';
+
+export default function CollectionHome({content, products, card, go, setView, setHelp}) {
+ const featured=products.find(p=>p.id==='ep-001');
+ const rupes=products.find(p=>p.id==='ep-002');
+ return <main className="collection-home">
+  <section className="collection-hero">
+   <div className="collection-hero-copy">
+    <p className="eyebrow"><span className="brand-bars" aria-hidden="true"><i/><i/><i/></span>{content.eyebrow}</p>
+    <h1>{content.headline.split('\n').map((line,i)=><React.Fragment key={i}>{i>0&&<br/>}{i===1?<span>{line}</span>:line}</React.Fragment>)}</h1>
+    <p className="intro">{content.subtitle}</p>
+    <div className="collection-actions"><button className="btn dark" onClick={()=>go('catalogo','Todos')}>Descubrir la colección</button><button className="btn outline" onClick={()=>document.getElementById('universos')?.scrollIntoView({behavior:'smooth'})}>Explorar especialidades</button></div>
+    <div className="hero-signature"><span>PARA QUIENES CUIDAN CADA DETALLE.</span><span className="signature-line"/></div>
+   </div>
+   <button className="collection-hero-visual" onClick={()=>featured?setView(featured):go('catalogo','Pintura')} aria-label="Descubrir SATA jet X">
+    <div className="hero-visual-top"><span>EN LA COLECCIÓN</span><span className="hero-brand">SATA</span></div>
+    <div className="yellow-disc"/><span className="hero-ghost" aria-hidden="true">jet X</span>
+    <img src="/assets/product-0.webp" alt="Pistola de pintura SATA jet X" fetchPriority="high"/>
+    <div className="hero-product-caption-new"><div><span>PINTURA DE PRECISIÓN</span><h2>SATA jet X</h2><p>El acabado empieza en tus manos.</p></div><span className="round-plus"><Plus size={24}/></span></div>
+   </button>
+  </section>
+  <div className="collection-quicklinks">{[[Paintbrush,'Pintura','Pintura y aplicación','Precisión en cada capa'],[Sparkles,'Detallado','Detallado y acabado','El brillo está en los detalles'],[Wrench,'Carrocería','Carrocería y taller','Equipo a la altura de tu trabajo']].map(([Icon,cat,title,sub])=><button key={cat} onClick={()=>go('catalogo',cat)}><Icon/><span><b>{title}</b><small>{sub}</small></span><ChevronRight size={18}/></button>)}</div>
+  <div className="collection-brands"><span>LAS MARCAS<br/><b>DE TU PRÓXIMO PROYECTO</b></span><strong className="sata">SATA</strong><strong className="rupes">RUPES</strong><strong>GYS</strong><strong className="colad">colad</strong><strong className="caroliner">Car-O-Liner</strong><strong>EVERCOAT</strong></div>
+  <section className="section collection-selection" id="seleccion"><div className="section-heading"><div><p className="eyebrow">LA SELECCIÓN TONE ZONE</p><h2>Buen equipo.<br/><span>Grandes acabados.</span></h2></div><div className="section-heading-aside"><p>Herramientas que merecen<br/>un lugar en tu taller.</p><button className="text-link" onClick={()=>go('catalogo','Todos')}>Ver toda la colección</button></div></div><div className="product-grid home-grid">{products.slice(0,4).map(card)}</div><p className="price-note">Maqueta interactiva · Precios, existencias y entregas ilustrativos.</p></section>
+  <section className="section collection-specialties" id="universos"><div className="section-heading"><div><p className="eyebrow">ENCUENTRA TU ESPECIALIDAD</p><h2>Cada oficio.<br/><span>Su propia colección.</span></h2></div><p className="section-description">Desde el primer paso de preparación<br/>hasta ese último detalle que lo cambia todo.</p></div><div className="collection-category-grid">{[['/assets/paint.jpeg','Pintura','Pintura & aplicación','Un acabado que habla por ti.'],['/assets/finish.webp','Detallado','Detallado & acabado','Haz que cada superficie destaque.'],['/assets/workshop.webp','Carrocería','Carrocería & taller','La base de un trabajo extraordinario.']].map(([image,cat,title,detail])=><button className="collection-category" key={cat} onClick={()=>go('catalogo',cat)}><div className="collection-category-photo"><img src={image} alt={title} loading="lazy"/><span><Plus size={22}/></span></div><h3>{title}</h3><p>{detail}</p></button>)}</div><div className="collection-other-categories"><span>Y TODO LO QUE COMPLETA TU TALLER</span>{['Consumibles','Mecánica','Equipo mayor'].map(cat=><button key={cat} onClick={()=>go('catalogo',cat)}>{cat}<Plus size={15}/></button>)}</div></section>
+  <section className="collection-spotlight"><div className="collection-spotlight-visual"><span>RUPES <small>BIGFOOT SERIES</small></span><div className="spotlight-orbit"/><img src="/assets/product-1.webp" alt="Pulidora RUPES BigFoot LHR21 Mark V" loading="lazy"/></div><div className="collection-spotlight-copy"><p className="eyebrow">EL ARTE DEL DETALLADO</p><h2>El brillo pasa.<br/><span>La impresión queda.</span></h2><p>Descubre la familia BigFoot de RUPES. El siguiente paso para quienes hacen del acabado su especialidad.</p><button className="btn orange" onClick={()=>rupes?setView(rupes):go('catalogo','Detallado')}>Descubrir BigFoot</button><span className="spotlight-signature">TONE ZONE COLLECTION</span></div></section>
+  <section className="section collection-service"><div><p className="eyebrow">TU TALLER. TU SIGUIENTE NIVEL.</p><h2>Una colección.<br/><span>Muchas posibilidades.</span></h2><p>Encuentra las herramientas y los consumibles para cada etapa de tu trabajo, organizados por especialidad.</p><button className="btn dark" onClick={()=>setHelp('project')}>Encuentra tu equipo</button></div><div className="collection-service-list">{[[Layers,'Una selección para cada oficio','Pintura, detallado, carrocería y mecánica, en un solo lugar.'],[Wrench,'Del detalle al taller completo','Explora consumibles, herramientas y equipo mayor.'],[Headphones,'Elige con más información','Consulta referencias, disponibilidad y características de cada producto.']].map(([Icon,title,text])=><div key={title}><Icon/><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></section>
+ </main>
+}
