@@ -1,6 +1,6 @@
-# ETAPEL — Precision Store
+# Car Care Collection
 
-Maquette ecommerce premium en espagnol pour le marché mexicain. Réalisée avec Astro 5 et React 19. Direction artistique bleu nuit, blanc minéral, accent orange, photographie du catalogue Etapel.
+Maquette ecommerce premium en espagnol pour le marché mexicain. Réalisée avec Astro 5 et React 19. Refonte noir, blanc et jaune ambré (`#ffb500`) à partir du design fourni par Olivier : header et menu mobile noirs, logo blanc/jaune, accueil SATA, catégories et section RUPES. Les composants de commerce et d’administration existants sont conservés.
 
 ## Démarrer
 
@@ -13,14 +13,14 @@ npm run dev
 
 Ouvrir l'adresse affichée par Astro. Construire avec `npm run build`, puis vérifier avec `npm run preview`. Le dossier de sortie est `dist/`.
 
-La copie originale reste disponible sur [ChatGPT Sites](https://etapel-ecommerce-premium.osteineur.chatgpt.site) (accès privé). Ce dépôt contient une copie autonome de la version 2 de la démo, sans modifier ce Site ni le site vitrine Etapel. Les données locales du navigateur ne sont pas transférées entre les deux adresses.
+Site publié : [etapel-tienda.vercel.app](https://etapel-tienda.vercel.app/). Dépôt : `o7digital/etapel-tienda`. Le projet Vercel existant et son domaine sont conservés ; aucune identité ChatGPT Sites n’est importée.
 
 ## Parcours de démonstration
 
 - Accueil : `/`
 - Boutique : `/#/catalogo`
-- Administration : `/#/admin` ou sélecteur permanent « Vista del cliente / Administrar mi tienda » en haut de page.
-- Sélection initiale : 12 produits, dont 2 sur devis.
+- Administration : `/#/admin`, bouton permanent « Ver admin » et accès dans le pied de page ; sélecteur client/admin dans l’administration.
+- Sélection initiale : 12 produits, dont 2 sur devis et 1 en brouillon en attente de confirmation du fabricant (`DEMO-009`).
 - Source d'import : capture de 225 références du catalogue actuel, relevée le 3 novembre 2026 (heure du Mexique).
 - Recherche par nom, marque et SKU, catégories, filtre par marque, tri, favoris, fiche produit.
 - Panier avec quantités et total MXN. Checkout fictif Tarjeta/SPEI/OXXO, sans saisie de carte ni paiement.
@@ -33,7 +33,9 @@ L'import copie une capture embarquée du catalogue : il ne lance pas de scraping
 
 ## État réel et limites
 
-Cette livraison est une maquette interactive, pas une boutique de production. Railway n'est pas connecté. Tous les changements restent dans le localStorage du navigateur ; ils ne sont pas synchronisés entre utilisateurs. L'administration n'est pas authentifiée. Les prix, stocks, délais et SKU de la sélection sont illustratifs. Les stocks ne sont pas décrémentés par les commandes fictives. L'email, le téléphone et les fiches source sont les liens du site Etapel ; l'envoi d'un email reste manuel.
+Cette livraison est une maquette interactive, pas une boutique de production. Railway n'est pas connecté. Tous les changements restent dans le localStorage du navigateur ; ils ne sont pas synchronisés entre utilisateurs. L'administration n'est pas authentifiée. Les prix, stocks, délais et SKU de la sélection sont illustratifs. Les stocks ne sont pas décrémentés par les commandes fictives. Aucun contact commercial n’est inventé. La provenance Etapel du catalogue reste consultable dans l’administration, sans lien commercial dans la vitrine.
+
+Les cinq ensembles de données locaux sont repris sans effacement : produits, panier, favoris, commandes et couverture. `car-care-*-v1` est prioritaire ; une clé absente reprend `etapel-*-v1`, conservée comme sauvegarde. Une liste vide enregistrée n’est jamais remplacée par une ancienne liste. Chaque texte de couverture identique à son ancien défaut adopte le nouveau texte ; les textes personnalisés sont conservés. `DEMO-009` repasse en brouillon uniquement si son fabricant est encore renseigné comme Etapel, tout en conservant prix, stocks, images et autres modifications. Une marque déjà corrigée est préservée.
 
 Les modifications déjà enregistrées dans une version précédente sont conservées. Les anciens produits sans délai affichent « Entrega por confirmar » jusqu'à leur mise à jour. Un navigateur sans données locales montre les exemples initiaux : stock, sur commande et indisponibilité.
 
@@ -50,13 +52,15 @@ Sources : https://github.com/o7digital/etapel-tienda. La configuration `vercel.j
 - `src/components/ProductEditor.jsx` : éditeur produit et aperçu client en direct.
 - `src/components/Availability.jsx` : affichage commun de disponibilité et livraison.
 - `src/commerce.js` : validation de publication, achat et délais.
-- `src/styles.css`, `src/admin-enhancement.css` : design responsive.
+- `src/components/CollectionHome.jsx` : accueil Car Care Collection.
+- `src/styles.css`, `src/admin-enhancement.css`, `src/collection.css` : styles chargés dans cet ordre.
+- `src/storage.js` : reprise non destructive des données et présentation client sans marque de provenance.
 - `src/products.json` : sélection initiale et données commerciales fictives.
 - `src/catalog-source.json` : 225 références source sans prix.
 - `public/assets/` : logo, produits, photographie, police Manrope.
 - `CODEX_HANDOFF.md` : consignes de reprise et passage à Railway.
 - `docs/RAILWAY_ARCHITECTURE.md` : architecture et contrat API proposés.
 - `docs/QA.md` : contrôles effectués et limites.
-- `tests/commerce.test.mjs` : règles commerciales ; lancer `npm test`.
+- `tests/commerce.test.mjs`, `tests/storage.test.mjs` : règles commerciales et conservation des données ; lancer `npm test`.
 
-Les visuels et descriptions sont repris du site fourni par Olivier pour ce projet Etapel. Ne pas réutiliser cette identité et ces assets pour une autre marque. Manrope est distribuée sous SIL Open Font License ; voir `public/assets/OFL-Manrope.txt`.
+Le design, les logos et les visuels intégrés proviennent de l’archive Car Care Collection fournie par Olivier pour cette refonte. Les données source d’import restent conservées pour le travail interne. Manrope est distribuée sous SIL Open Font License ; voir `public/assets/OFL-Manrope.txt`.

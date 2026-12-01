@@ -1,6 +1,8 @@
-# Reprise Codex — Etapel ecommerce
+# Reprise Codex — Car Care Collection
 
 ## Objectif
+
+La refonte Car Care Collection remplace visuellement la démo sur **https://etapel-tienda.vercel.app/**, dans le dépôt **o7digital/etapel-tienda** et le projet Vercel existant. Cette publication est explicitement demandée par Olivier. Conserver le header et le menu mobile noirs, le logo blanc/jaune et toutes les fonctions admin/démo. Le backend décrit ci-dessous reste une proposition future, hors de cette refonte.
 
 Faire évoluer cette maquette en boutique Astro/React avec backend Railway/PostgreSQL en conservant exactement la direction visuelle validée avec la cliente. Ne pas remplacer le design par un template générique. Ne pas présenter la maquette comme une boutique connectée.
 
@@ -10,7 +12,7 @@ Installer avec `npm ci`, lancer `npm run dev`, ouvrir le navigateur. Explorer ac
 
 Conserver les vraies références et visuels présents dans `src/catalog-source.json`. Les 12 prix et stocks initiaux sont fictifs. Ne jamais les migrer en production comme prix validés. Toutes les références importées entrent en brouillon.
 
-Le sélecteur de présentation en haut de page rend l'admin immédiatement accessible. Conserver le parcours « Probar con un producto », l'aperçu instantané de `ProductEditor.jsx` et les trois choix de disponibilité. `commerce.js` centralise les règles de la démo et `Availability.jsx` leur affichage. Les champs `availability`, `deliveryMin` et `deliveryMax` sont distincts de `quote` et `published`. Les délais initiaux sont eux aussi fictifs. Reprendre ces validations côté serveur ; celles du navigateur ne suffisent pas.
+Le bouton permanent « Ver admin », le pied de page et la route `/#/admin` rendent l'admin immédiatement accessible. Conserver le parcours « Probar con un producto », l'aperçu instantané de `ProductEditor.jsx` et les trois choix de disponibilité. `commerce.js` centralise les règles de la démo et `Availability.jsx` leur affichage. Les champs `availability`, `deliveryMin` et `deliveryMax` sont distincts de `quote` et `published`. Les délais initiaux sont eux aussi fictifs. Reprendre ces validations côté serveur ; celles du navigateur ne suffisent pas.
 
 ## Travail de production à réaliser
 
@@ -27,7 +29,8 @@ Le sélecteur de présentation en haut de page rend l'admin immédiatement acces
 
 ## Garde-fous de reprise
 
-- Ne jamais écraser le site actuel : il reste le site de référence et la source d'import.
+- Le site vitrine source d’import reste intact. La boutique `etapel-tienda.vercel.app` est la cible autorisée de la refonte Car Care Collection ; ne pas créer de nouveau projet Vercel.
+- Préserver la migration `etapel-*-v1` vers `car-care-*-v1` : priorité aux nouvelles clés, anciennes clés conservées comme sauvegarde. Ne jamais appeler `localStorage.clear()`.
 - Conserver les secrets hors du dépôt ; Railway Variables uniquement, aucun secret dans les variables `PUBLIC_*`.
 - Un import n'autorise pas la publication automatique de produits incomplets.
 - Vérifier les marques et catégories inférées par la maquette avant migration.

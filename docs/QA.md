@@ -33,3 +33,19 @@ Les changements de QA ont été faits dans le navigateur de prévisualisation et
 - Chrome : accueil, catalogue de 12 produits, ajout au panier, éditeur de produit, import et largeur mobile de 390 px vérifiés sans erreur JavaScript.
 - Les dépendances historiques de la démo sont conservées. `npm audit` signale quatre dépendances vulnérables (Astro et outils associés). Le déploiement est un export statique sans serveur Astro ni endpoint d’optimisation d’images. Une mise à niveau du framework reste à prévoir avant le passage à un backend de production.
 - Le Site ChatGPT original et le site vitrine ne sont pas modifiés.
+
+## Refonte Car Care Collection — 30 novembre 2026 (Mexique)
+
+- Dépôt courant comparé à l’archive fournie ; `ProductEditor.jsx`, `Availability.jsx`, `commerce.js`, le catalogue source, les dépendances et la configuration Vercel sont conservés. La suppression des anciennes balises analytics reste effective.
+- Association vérifiée avant modification : `o7digital/etapel-tienda`, projet `olivier-steineur/etapel-tienda` (`prj_WET6YXK6qIinykypFImLLmgLAAcV`), domaine existant `etapel-tienda.vercel.app`.
+- `npm ci`, `npm test` et `npm run build` sous Node.js 22 : installation et build statique réussis, 11 tests réussis (5 commerciaux et 6 de conservation des données).
+- Firefox, desktop 1440 px : header `rgb(16, 16, 16)`, logo blanc/jaune, accueil SATA sur disque jaune, catégories photographiques, section RUPES, toutes les images d’accueil chargées. Aucun contact ni lien commercial Etapel dans la vitrine ; métadonnée `noindex,nofollow` conservée.
+- Recherche RUPES, catégories, filtres de marque, tri par prix, favoris et fiche produit vérifiés.
+- Éditeur : prix `1 234,56 MXN` et stock 2 reflétés dans l’aperçu ; changement de disponibilité et délai `7–9 jours` visible avant enregistrement. Une plage inversée bloque la publication. Création en brouillon, modification et publication conservées ; produit indisponible bloqué à l’achat.
+- Panier : quantité plafonnée au stock, augmentation/diminution, suppression et total `2 × 1 234,56 = 2 469,12 MXN` vérifiés.
+- RUPES sur commande acheté à stock nul. Trois commandes fictives avec Tarjeta, SPEI et OXXO confirmées puis retrouvées dans l’admin ; délais conservés dans la commande. Aucun paiement réel.
+- Import sélectif : recherche, sélection, revue et import d’une référence en brouillon avec prix absent, disponibilité désactivée et URL source préservée. Édition de la couverture et page de configuration vérifiées, puis persistance après rechargement.
+- Firefox mobile 390 px : header et menu ouverts noirs, navigation lisible, catalogue, accès admin et onglet d’aperçu client fonctionnels, prix avec centavos visible. Correction du pied de page sur les petits écrans.
+- Largeur globale de l’accueil vérifiée sans débordement à 320, 360, 390, 768, 1024 et 1920 px.
+- Test navigateur isolé de reprise des cinq anciennes clés : produit personnalisé à `987,65 MXN`, stock 7, panier à deux unités, favori, commande et titre de couverture personnalisés préservés après rechargement. Anciennes clés inchangées ; nouveaux défauts appliqués champ par champ. Nouvelles listes vides prioritaires sur les anciennes données.
+- Aucun échec JavaScript Firefox pendant les parcours. Les essais modifient uniquement le stockage de contextes de test isolés, sans changer le catalogue initial du dépôt ni les données d’Olivier.
