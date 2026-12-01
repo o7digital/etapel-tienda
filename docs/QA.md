@@ -49,3 +49,13 @@ Les changements de QA ont été faits dans le navigateur de prévisualisation et
 - Largeur globale de l’accueil vérifiée sans débordement à 320, 360, 390, 768, 1024 et 1920 px.
 - Test navigateur isolé de reprise des cinq anciennes clés : produit personnalisé à `987,65 MXN`, stock 7, panier à deux unités, favori, commande et titre de couverture personnalisés préservés après rechargement. Anciennes clés inchangées ; nouveaux défauts appliqués champ par champ. Nouvelles listes vides prioritaires sur les anciennes données.
 - Aucun échec JavaScript Firefox pendant les parcours. Les essais modifient uniquement le stockage de contextes de test isolés, sans changer le catalogue initial du dépôt ni les données d’Olivier.
+
+## Correction de marque — TONE ZONE COLLECTION
+
+Olivier confirme que la marque est **TONE ZONE COLLECTION**, selon `ToneZonelogos-1.pdf`. Cette correction remplace l’intitulé Car Care Collection de la première refonte ; les résultats historiques ci-dessus restent le journal de cette étape.
+
+- Logos : extraction directe des 22 tracés vectoriels de la page 2 du PDF, sans police de substitution ni reconstruction des lettres. Variante blanche/jaune pour les fonds noirs, variante sombre/jaune pour les fonds clairs ; favicon issu du E jaune original. URLs des logos principaux versionnées pour rafraîchir les caches existants.
+- Identité corrigée dans le header, le footer, l’accueil, les fiches, le checkout, les aides, l’administration et les métadonnées. Header et menu mobile restent noirs ; composition et fonctions de commerce inchangées.
+- Les clés `car-care-*-v1` restent volontairement identiques. La correction ne réinitialise aucun produit, panier, favori ou commande. Seuls les anciens textes de marque sont actualisés ; les couvertures personnalisées restent conservées.
+- `npm test` : 12 tests réussis ; `npm run build` sous Node.js 22 : export statique réussi.
+- Firefox : logo et absence de débordement vérifiés à 320, 390 et 1440 px. Parcours catalogue, éditeur en direct, import, stocks, panier et trois commandes fictives Tarjeta/SPEI/OXXO réussis, sans erreur JavaScript.

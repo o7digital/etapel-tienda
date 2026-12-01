@@ -1,7 +1,7 @@
 import { normalizeProduct } from './commerce.js';
 
 export const DEFAULT_CONTENT = {
-  eyebrow: 'CAR CARE. ELEVATED.',
+  eyebrow: 'TONE ZONE COLLECTION',
   headline: 'El cuidado está\nen los detalles.',
   subtitle: 'Una colección de herramientas, equipo y consumibles para quienes hacen del cuidado automotriz un arte.',
 };
@@ -21,7 +21,8 @@ const validators = {
   content: value => isObject(value) && ['eyebrow', 'headline', 'subtitle'].every(key => typeof value[key] === 'string'),
 };
 
-// A present Car Care value always wins, including an intentionally empty list.
+// Keep the existing storage namespace so a brand correction cannot reset data.
+// A present current value always wins, including an intentionally empty list.
 // Legacy keys stay untouched as a backup; Store persists the recovered state
 // to the new keys only after hydration.
 export function readStored(storage, name, fallback) {
@@ -40,7 +41,9 @@ export function readStored(storage, name, fallback) {
 export function upgradeContent(content) {
   return Object.fromEntries(Object.entries(content).map(([key, value]) => [
     key,
-    value === LEGACY_CONTENT[key] ? DEFAULT_CONTENT[key] : typeof value === 'string' ? value.replace(/\betapel\b/gi, 'Car Care Collection') : value,
+    value === LEGACY_CONTENT[key] || (key === 'eyebrow' && value === 'CAR CARE. ELEVATED.')
+      ? DEFAULT_CONTENT[key]
+      : typeof value === 'string' ? value.replace(/\b(?:etapel|car care collection)\b/gi, 'Tone Zone Collection') : value,
   ]));
 }
 

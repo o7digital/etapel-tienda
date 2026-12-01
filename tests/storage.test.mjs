@@ -40,7 +40,15 @@ test('Broken or inaccessible storage cannot crash the storefront or revive older
 test('Default cover fields change individually while custom copy survives', () => {
   assert.deepEqual(upgradeContent(LEGACY_CONTENT), DEFAULT_CONTENT);
   assert.deepEqual(upgradeContent({...LEGACY_CONTENT, headline: 'Mi taller\nMi selección'}), {...DEFAULT_CONTENT, headline: 'Mi taller\nMi selección'});
-  assert.equal(upgradeContent({...DEFAULT_CONTENT, subtitle: 'Selección Etapel para mi taller.'}).subtitle, 'Selección Car Care Collection para mi taller.');
+  assert.equal(upgradeContent({...DEFAULT_CONTENT, subtitle: 'Selección Etapel para mi taller.'}).subtitle, 'Selección Tone Zone Collection para mi taller.');
+});
+
+test('Brand correction upgrades the previous cover without replacing current browser data', () => {
+  const previous = {...DEFAULT_CONTENT, eyebrow: 'CAR CARE. ELEVATED.', headline: 'Mi portada personalizada', subtitle: 'Mi selección Car Care Collection.'};
+  assert.deepEqual(upgradeContent(previous), {...previous, eyebrow: DEFAULT_CONTENT.eyebrow, subtitle: 'Mi selección Tone Zone Collection.'});
+  const products = [{id: 'custom', name: 'Producto personalizado', price: 876.54}];
+  const data = {'car-care-products-v1': JSON.stringify(products), 'etapel-products-v1': JSON.stringify([{id: 'legacy', name: 'Old'}])};
+  assert.deepEqual(readStored(storage(data), 'products', []), products);
 });
 
 test('Unverified seed preserves price, stock, image and provenance; corrected manufacturers survive', () => {

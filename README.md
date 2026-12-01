@@ -1,4 +1,4 @@
-# Car Care Collection
+# Tone Zone Collection
 
 Maquette ecommerce premium en espagnol pour le marché mexicain. Réalisée avec Astro 5 et React 19. Refonte noir, blanc et jaune ambré (`#ffb500`) à partir du design fourni par Olivier : header et menu mobile noirs, logo blanc/jaune, accueil SATA, catégories et section RUPES. Les composants de commerce et d’administration existants sont conservés.
 
@@ -35,7 +35,7 @@ L'import copie une capture embarquée du catalogue : il ne lance pas de scraping
 
 Cette livraison est une maquette interactive, pas une boutique de production. Railway n'est pas connecté. Tous les changements restent dans le localStorage du navigateur ; ils ne sont pas synchronisés entre utilisateurs. L'administration n'est pas authentifiée. Les prix, stocks, délais et SKU de la sélection sont illustratifs. Les stocks ne sont pas décrémentés par les commandes fictives. Aucun contact commercial n’est inventé. La provenance Etapel du catalogue reste consultable dans l’administration, sans lien commercial dans la vitrine.
 
-Les cinq ensembles de données locaux sont repris sans effacement : produits, panier, favoris, commandes et couverture. `car-care-*-v1` est prioritaire ; une clé absente reprend `etapel-*-v1`, conservée comme sauvegarde. Une liste vide enregistrée n’est jamais remplacée par une ancienne liste. Chaque texte de couverture identique à son ancien défaut adopte le nouveau texte ; les textes personnalisés sont conservés. `DEMO-009` repasse en brouillon uniquement si son fabricant est encore renseigné comme Etapel, tout en conservant prix, stocks, images et autres modifications. Une marque déjà corrigée est préservée.
+Le préfixe technique `car-care-` est conservé pour préserver les données de la version publiée ; il ne définit pas le nom de la marque. Les cinq ensembles de données locaux sont repris sans effacement : produits, panier, favoris, commandes et couverture. `car-care-*-v1` est prioritaire ; une clé absente reprend `etapel-*-v1`, conservée comme sauvegarde. Une liste vide enregistrée n’est jamais remplacée par une ancienne liste. Chaque texte de couverture identique à son ancien défaut adopte le nouveau texte ; les textes personnalisés sont conservés. `DEMO-009` repasse en brouillon uniquement si son fabricant est encore renseigné comme Etapel, tout en conservant prix, stocks, images et autres modifications. Une marque déjà corrigée est préservée.
 
 Les modifications déjà enregistrées dans une version précédente sont conservées. Les anciens produits sans délai affichent « Entrega por confirmar » jusqu'à leur mise à jour. Un navigateur sans données locales montre les exemples initiaux : stock, sur commande et indisponibilité.
 
@@ -52,7 +52,7 @@ Sources : https://github.com/o7digital/etapel-tienda. La configuration `vercel.j
 - `src/components/ProductEditor.jsx` : éditeur produit et aperçu client en direct.
 - `src/components/Availability.jsx` : affichage commun de disponibilité et livraison.
 - `src/commerce.js` : validation de publication, achat et délais.
-- `src/components/CollectionHome.jsx` : accueil Car Care Collection.
+- `src/components/CollectionHome.jsx` : accueil Tone Zone Collection.
 - `src/styles.css`, `src/admin-enhancement.css`, `src/collection.css` : styles chargés dans cet ordre.
 - `src/storage.js` : reprise non destructive des données et présentation client sans marque de provenance.
 - `src/products.json` : sélection initiale et données commerciales fictives.
@@ -63,4 +63,4 @@ Sources : https://github.com/o7digital/etapel-tienda. La configuration `vercel.j
 - `docs/QA.md` : contrôles effectués et limites.
 - `tests/commerce.test.mjs`, `tests/storage.test.mjs` : règles commerciales et conservation des données ; lancer `npm test`.
 
-Le design, les logos et les visuels intégrés proviennent de l’archive Car Care Collection fournie par Olivier pour cette refonte. Les données source d’import restent conservées pour le travail interne. Manrope est distribuée sous SIL Open Font License ; voir `public/assets/OFL-Manrope.txt`.
+La marque est **TONE ZONE COLLECTION**, conformément à la correction d’Olivier et au PDF `ToneZonelogos-1.pdf`. Les logos SVG reprennent directement les 22 tracés vectoriels de la variante horizontale de la page 2, avec les lettres E jaunes originales (`#ffa800`) ; le fond du PDF est retiré pour conserver la transparence. Le design et les visuels produits restent ceux de l’archive de refonte fournie. Les données source d’import restent conservées pour le travail interne. Manrope est distribuée sous SIL Open Font License ; voir `public/assets/OFL-Manrope.txt`.

@@ -1,8 +1,10 @@
-# Reprise Codex — Car Care Collection
+# Reprise Codex — Tone Zone Collection
 
 ## Objectif
 
-La refonte Car Care Collection remplace visuellement la démo sur **https://etapel-tienda.vercel.app/**, dans le dépôt **o7digital/etapel-tienda** et le projet Vercel existant. Cette publication est explicitement demandée par Olivier. Conserver le header et le menu mobile noirs, le logo blanc/jaune et toutes les fonctions admin/démo. Le backend décrit ci-dessous reste une proposition future, hors de cette refonte.
+**Marque corrigée par Olivier : TONE ZONE COLLECTION.** Le PDF `ToneZonelogos-1.pdf` fait référence pour le logo. L’ancien intitulé Car Care Collection dans l’archive et les historiques est dépassé ; conserver cependant les clés locales `car-care-*` pour ne perdre aucune donnée.
+
+La refonte Tone Zone Collection remplace visuellement la démo sur **https://etapel-tienda.vercel.app/**, dans le dépôt **o7digital/etapel-tienda** et le projet Vercel existant. Cette publication est explicitement demandée par Olivier. Conserver le header et le menu mobile noirs, le logo blanc/jaune et toutes les fonctions admin/démo. Le backend décrit ci-dessous reste une proposition future, hors de cette refonte.
 
 Faire évoluer cette maquette en boutique Astro/React avec backend Railway/PostgreSQL en conservant exactement la direction visuelle validée avec la cliente. Ne pas remplacer le design par un template générique. Ne pas présenter la maquette comme une boutique connectée.
 
@@ -29,7 +31,7 @@ Le bouton permanent « Ver admin », le pied de page et la route `/#/admin` rend
 
 ## Garde-fous de reprise
 
-- Le site vitrine source d’import reste intact. La boutique `etapel-tienda.vercel.app` est la cible autorisée de la refonte Car Care Collection ; ne pas créer de nouveau projet Vercel.
+- Le site vitrine source d’import reste intact. La boutique `etapel-tienda.vercel.app` est la cible autorisée de la refonte Tone Zone Collection ; ne pas créer de nouveau projet Vercel.
 - Préserver la migration `etapel-*-v1` vers `car-care-*-v1` : priorité aux nouvelles clés, anciennes clés conservées comme sauvegarde. Ne jamais appeler `localStorage.clear()`.
 - Conserver les secrets hors du dépôt ; Railway Variables uniquement, aucun secret dans les variables `PUBLIC_*`.
 - Un import n'autorise pas la publication automatique de produits incomplets.
